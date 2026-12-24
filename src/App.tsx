@@ -67,6 +67,8 @@ export default function App() {
     partnerships: "Partnerships",
     "customer-announcements": "Customer Showcases",
     roadmap: "Roadmap & Disclosures",
+    insights: "Insights",
+    microsoft: "Microsoft",
   };
 
   const bannerTitle = pageTitles[page];

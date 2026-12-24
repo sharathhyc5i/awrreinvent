@@ -33,57 +33,39 @@ export default function WordCloud({
     const width = 640;
     const height = 260;
 
-    cloud()
+    (cloud as any)()
       .size([width, height])
       .words(words as any)
       .padding(3)
       .rotate(() => 0)
-      .font('Inter')
+      .font("Inter")
       .fontSize((d: any) => d.size)
-      .on('end', (layout: any) => {
-
+      .on("end", (layout: any) => {
         const svg = select(ref.current);
 
-        svg.selectAll('*').remove();
+        svg.selectAll("*").remove();
 
         svg
-          .attr(
-            'viewBox',
-            `0 0 ${width} ${height}`
-          )
-          .append('g')
-          .attr(
-            'transform',
-            `translate(${width / 2},${height / 2})`
-          )
-          .selectAll('text')
+          .attr("viewBox", `0 0 ${width} ${height}`)
+          .append("g")
+          .attr("transform", `translate(${width / 2},${height / 2})`)
+          .selectAll("text")
           .data(layout)
           .enter()
-          .append('text')
+          .append("text")
+          .style("font-size", (d: any) => `${d.size}px`)
+          .style("font-weight", 600)
           .style(
-            'font-size',
-            (d: any) => `${d.size}px`
-          )
-          .style('font-weight', 600)
-          .style(
-            'fill',
+            "fill",
             (_: any, i: number) =>
-              [
-                '#0078D4',
-                '#004578',
-                '#2B88D8',
-                '#24577e',
-                '#3b82c4'
-              ][i % 5]
+              ["#0078D4", "#004578", "#2B88D8", "#24577e", "#3b82c4"][i % 5],
           )
-          .attr('text-anchor', 'middle')
+          .attr("text-anchor", "middle")
           .attr(
-            'transform',
-            (d: any) =>
-              `translate(${d.x},${d.y}) rotate(${d.rotate})`
+            "transform",
+            (d: any) => `translate(${d.x},${d.y}) rotate(${d.rotate})`,
           )
           .text((d: any) => d.text);
-
       })
       .start();
 

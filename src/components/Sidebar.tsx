@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   Menu,
   Lightbulb,
+  type LucideIcon,
 } from "lucide-react";
 
 import type { ComponentType } from "react";
@@ -25,11 +26,7 @@ interface SidebarProps {
 type NavItem = {
   id: PageId;
   label: string;
-  icon: ComponentType<{
-    size?: number;
-    strokeWidth?: number;
-    className?: string;
-  }>;
+  icon: LucideIcon;
 };
 
 export default function Sidebar({

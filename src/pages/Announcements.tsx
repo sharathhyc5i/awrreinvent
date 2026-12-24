@@ -619,7 +619,7 @@ export default function Announcements({
               {group.items.map((item) => {
                 const isSelected =
                   Boolean(selectedAnnouncement) &&
-                  String(item.id) === String(selectedAnnouncement.id);
+                  String(item.id) === String(selectedAnnouncement?.id);
 
                 return (
                   <AnnouncementCard
